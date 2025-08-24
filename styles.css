@@ -1,0 +1,224 @@
+/* Chroma Context Plugin Styles */
+
+.chroma-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+}
+
+.chroma-header h4 {
+  margin: 0;
+  color: var(--text-normal);
+}
+
+.chroma-controls {
+  display: flex;
+  gap: 5px;
+}
+
+.chroma-refresh-button,
+.chroma-connection-button {
+  background: var(--interactive-normal);
+  border: none;
+  border-radius: 3px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-normal);
+}
+
+.chroma-refresh-button:hover,
+.chroma-connection-button:hover {
+  background: var(--interactive-hover);
+}
+
+.chroma-content {
+  padding: 10px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+}
+
+.chroma-loading-message,
+.chroma-empty-message {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 20px;
+  font-style: italic;
+}
+
+.chroma-empty-message p {
+  margin: 5px 0;
+}
+
+/* File Groups */
+.chroma-file-group {
+  margin-bottom: 20px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background: var(--background-primary-alt);
+  overflow: hidden;
+}
+
+.chroma-file-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--background-secondary);
+  border-bottom: 1px solid var(--background-modifier-border);
+  gap: 8px;
+}
+
+.chroma-file-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.chroma-file-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chroma-file-link {
+  color: var(--text-accent);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.chroma-file-link:hover {
+  text-decoration: underline;
+}
+
+.chroma-folder-info {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.chroma-insert-link-button {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.chroma-insert-link-button:hover {
+  background: var(--interactive-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.chroma-similarity {
+  display: flex;
+  align-items: center;
+}
+
+.chroma-similarity-score {
+  background: var(--color-blue);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* Chunks */
+.chroma-chunk {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--background-modifier-border-focus);
+  position: relative;
+}
+
+.chroma-chunk:last-child {
+  border-bottom: none;
+}
+
+.chroma-chunk-type {
+  display: inline-block;
+  padding: 1px 4px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  margin-right: 8px;
+}
+
+.chunk-type-header {
+  background: var(--color-green);
+  color: white;
+}
+
+.chunk-type-content {
+  background: var(--color-blue);
+  color: white;
+}
+
+.chunk-type-list {
+  background: var(--color-purple);
+  color: white;
+}
+
+.chroma-chunk-content {
+  margin-bottom: 5px;
+}
+
+.chroma-chunk-content p {
+  margin: 0;
+  color: var(--text-normal);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.chroma-chunk-similarity {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+}
+
+.chroma-chunk-score {
+  color: var(--text-muted);
+  font-size: 10px;
+  background: var(--background-secondary);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.chroma-more-chunks {
+  padding: 8px 12px;
+  text-align: center;
+  background: var(--background-primary);
+  border-top: 1px solid var(--background-modifier-border-focus);
+}
+
+.chroma-more-info {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-style: italic;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .chroma-file-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  
+  .chroma-chunk-similarity {
+    position: static;
+    text-align: right;
+    margin-top: 5px;
+  }
+}

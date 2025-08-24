@@ -1,0 +1,10 @@
+{
+  "id": "chroma-context",
+  "name": "Chroma Context",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "Find related notes using ChromaDB semantic search",
+  "author": "Custom Plugin",
+  "authorUrl": "",
+  "isDesktopOnly": true
+}

@@ -1,0 +1,8 @@
+{
+  "chromaHost": "localhost",
+  "chromaPort": "8087",
+  "chromaSsl": false,
+  "collectionName": "notes",
+  "maxResults": 20,
+  "chromaUrl": "http://localhost:8037"
+}
