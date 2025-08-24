@@ -139,11 +139,25 @@ export default class ChromaContextPlugin extends Plugin {
 				throw new Error('Cannot connect to ChromaDB');
 			}
 
-			// Get note content
+			// Get note content - use selection if available, otherwise full note
 			console.log('Processing file:', file.path);
 			console.log('File name:', file.name);
-			const content = await this.app.vault.read(file);
-			console.log('File content loaded, length:', content.length);
+			
+			let content: string;
+			let isSelection = false;
+			
+			// Check if there's selected text in the active view
+			const editor = activeView.editor;
+			const selection = editor.getSelection();
+			
+			if (selection && selection.trim().length > 0) {
+				content = selection;
+				isSelection = true;
+				console.log('Using selected text, length:', content.length);
+			} else {
+				content = await this.app.vault.read(file);
+				console.log('Using full note content, length:', content.length);
+			}
 			
 			// Extract text chunks for query
 			const queryTexts = this.chromaService.extractTextFromNote(content);
@@ -155,7 +169,7 @@ export default class ChromaContextPlugin extends Plugin {
 			const results = await this.chromaService.queryCollection(queryTexts, this.settings.maxResults);
 			
 			// Update view with results
-			contextView.updateResults(results, file);
+			contextView.updateResults(results, file, isSelection);
 			
 			if (results.length === 0) {
 				new Notice('No related notes found');
@@ -165,7 +179,7 @@ export default class ChromaContextPlugin extends Plugin {
 		} catch (error) {
 			console.error('Error finding related notes:', error);
 			new Notice(`Error: ${error.message}`);
-			contextView.updateResults([], file);
+			contextView.updateResults([], file, false);
 		} finally {
 			contextView.setLoading(false);
 		}

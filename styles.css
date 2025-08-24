@@ -208,6 +208,21 @@
   font-style: italic;
 }
 
+/* Search status indicator */
+.chroma-search-status {
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.chroma-mode-indicator {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-style: italic;
+  background: var(--background-secondary);
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .chroma-file-header {

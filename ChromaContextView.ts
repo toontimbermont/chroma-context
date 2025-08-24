@@ -8,6 +8,7 @@ export class ChromaContextView extends ItemView {
 	private isLoading = false;
 	private plugin: any;
 	private currentFile: TFile | null = null;
+	private isSelection = false;
 
 	constructor(leaf: WorkspaceLeaf, plugin: any) {
 		super(leaf);
@@ -137,9 +138,10 @@ export class ChromaContextView extends ItemView {
 		this.renderContent();
 	}
 
-	updateResults(results: ChromaResult[], currentFile: TFile | null = null) {
+	updateResults(results: ChromaResult[], currentFile: TFile | null = null, isSelection: boolean = false) {
 		this.results = results;
 		this.currentFile = currentFile;
+		this.isSelection = isSelection;
 		this.renderContent();
 	}
 
@@ -180,6 +182,16 @@ export class ChromaContextView extends ItemView {
 			}
 			fileGroups.get(path)!.push(result);
 		});
+
+		// Add search mode indicator
+		if (this.results.length > 0) {
+			const statusDiv = contentDiv.createDiv({ cls: 'chroma-search-status' });
+			const modeText = this.isSelection ? 'Based on selected text' : 'Based on full note';
+			statusDiv.createEl('small', { 
+				text: modeText,
+				cls: 'chroma-mode-indicator' 
+			});
+		}
 
 		// Render grouped results
 		fileGroups.forEach((chunks, filePath) => {
